@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting ufotable, and the making of “Yoru to Ao”</title>
+  <meta name="description" content="Ryo of supercell on meeting ufotable, a rejected first draft, and writing “Yoru to Ao”.">
+  <style>
+    :root {
+      --ink: #1c1b19;
+      --muted: #6b665d;
+      --paper: #f6f2ea;
+      --card: #fffdf8;
+      --line: #ddd5c6;
+      --accent: #1e4f9c;
+      --shadow: 0 1px 2px rgba(40, 30, 10, .06), 0 12px 40px rgba(40, 30, 10, .07);
+    }
+    :root:not([data-theme="light"]) {
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ink: #e9e5dc;
+        --muted: #a39d90;
+        --paper: #151412;
+        --card: #1c1b19;
+        --line: #333029;
+        --accent: #8fb4ee;
+        --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 40px rgba(0,0,0,.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Georgia", "Noto Serif", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 18px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+    body[data-lang="ja"] {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Georgia", serif;
+      line-height: 2.05;
+      letter-spacing: .02em;
+    }
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: var(--accent); z-index: 20;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: flex-end;
+      padding: .75rem 1.25rem;
+      pointer-events: none;
+    }
+    .lang-toggle {
+      pointer-events: auto;
+      font: 600 .85rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: .04em;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .55rem 1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .lang-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .container {
+      max-width: 700px;
+      margin: -1.5rem auto 0;
+      padding: 2rem 1.5rem 6rem;
+    }
+    header { margin-bottom: 3rem; }
+    .eyebrow {
+      font: 600 .75rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--accent);
+      margin: 0 0 1.2rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 2.9rem);
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      margin: 0 0 1rem;
+    }
+    body[data-lang="ja"] h1 { letter-spacing: .01em; line-height: 1.4; }
+    .meta {
+      color: var(--muted);
+      font: .9rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 0;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+    article p { margin: 0 0 1.5rem; }
+    article > div > p:first-of-type::first-letter {
+      font-size: 3.3em;
+      float: left;
+      line-height: .9;
+      padding: .08em .1em 0 0;
+      color: var(--accent);
+    }
+    body[data-lang="ja"] article > div > p:first-of-type::first-letter {
+      font-size: inherit; float: none; padding: 0; color: inherit;
+    }
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font: italic .95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 3rem 0 !important;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .note::before, .note::after {
+      content: ""; flex: 1; border-top: 1px solid var(--line);
+    }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent); color: var(--paper); }
+    @media (max-width: 520px) {
+      body { font-size: 17px; }
+      .container { padding: 1.5rem 1.25rem 5rem; }
+    }
+    @media print {
+      .topbar, .progress { display: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <div class="progress" id="progress"></div>
+
+  <div class="topbar">
+    <button class="lang-toggle" id="toggle" type="button" aria-label="Switch language">日本語</button>
+  </div>
+
+  <main class="container">
+    <header>
+      <p class="eyebrow">supercell · Essay</p>
+      <h1 id="title">Meeting ufotable, and the making of “Yoru to Ao”</h1>
+      <p class="meta" id="meta">Ryo (supercell) · December 2026</p>
+    </header>
+
+    <article>
+      <div id="en" lang="en">
+      <p>November got busy again, and I had no energy left, so I couldn’t write any notes at all.</p>
+      <p>Even though supercell’s new song “Yoru to Ao” has been released, I never got around to talking about the song itself, so I’ve decided to write about it now.</p>
+      <p>The story goes back to March of this year. I received a request to create the theme song for the theatrical animation “Mahoutsukai no Yoru.” They told me there would be a meeting first, so I shouldn’t start on the song yet, and on April 1st, footage of the work-in-progress main feature arrived.</p>
+      <p>There was no BGM yet, and most of it was still line drawings, what’s called line-test footage. But the opening was already finished. It was a flowing, beautiful piece of footage. From an ennui-laden opening, the story gradually begins to move and races through to the end.</p>
+      <p>What came to mind after watching was a long intro that seemed like it could go on forever, and a feeling of building up toward the second half. Even though I had watched footage without any BGM, it felt as if I had finished listening to one long song.</p>
+      <p>After that, the meeting took place on April 9, 2026.</p>
+      <p>It was my first time entering the company called ufotable. I used to live in Nakano-sakaue for about ten years, so I knew the area well. But I had only ever looked at the building from the outside, never gone in.</p>
+      <p>The meeting point was designated as the building’s entrance. When I arrived, people dressed in expensive-looking suits and stylish cardigans were bustling in and out, like the full cast of working adults you imagine from TV dramas! It was a place with zero affinity to me. It gave me the feeling you get when you’ve come to a foreign country, anxious about whether my words would get through and whether I could communicate properly. Well, I haven’t been abroad much, so that’s only imagination, but most things are only imagination anyway, so it’s no problem.</p>
+      <p>I waited for a while. No one had told me yet what the meeting was about. Even while waiting, there was no explanation. I thought about asking, but I know that in situations like this, asking is completely pointless. If anything, there’s even a bigger risk that asking leads to “that’s not what we were told.”</p>
+      <p>Having made tie-up songs for a long time, this kind of thing happens fairly often. “The head of the production side wants to speak directly.” The word comes down from above, and you sit down without being told the content. Usually, it’s the kind of matter that’s hard for someone else to convey on their behalf.</p>
+      <p>What would I be told today? And what kind of person was the boss? What I was especially curious about was what he cared about when making his works.</p>
+      <p>Then a person with an aura different from the people living in this building came hurrying toward us. The air among the people around him changed sharply. I knew before being introduced. This person was the company’s boss, Kondo-san.</p>
+      <p>Seeing him, I remembered a video I had seen before. The president of GMO, Kumagai-san, was piloting a helicopter himself and carrying customers. At the end, he ran over just to greet those customers. After greeting them, he dashed back to his own car.</p>
+      <p>It wasn’t the person who had been given the ride. It was the person who gave the ride who came running to greet them. And someone in a position of authority, no less. The strangeness I felt then and the scene in front of me matched perfectly in my head.</p>
+      <p>If an important person were waiting and I ran over, that would make sense. When it’s done the other way around, I end up feeling sorry even for having made him wait. I hadn’t even greeted him yet, and he had already taken the initiative.</p>
+      <p>After a brief exchange of greetings, we headed to the elevator hall.</p>
+      <p>We got on an elevator going to the upper floors. When we reached the entrance floor, Kondo-san went out of his way to hold the open button and wait for everyone to get off.</p>
+      <p>I’ve been beaten, I thought.</p>
+      <p>Everyone bowed to Kondo-san and got off, feeling humbled. So this is how he conveys respect for the people who actually work, the people who use their hands. Even if someone has been building up something from being scolded at work every day, if the president holds the open button and waits for them, they’ll say “thank you.”</p>
+      <p>Maybe he was simply pushing it out of kindness. But to me, it no longer looked that way. This is a person who can even play the good guy in moments like this. A formidable opponent.</p>
+      <p>And polite people are particular about politeness. At least, I act on that assumption. Next time we ride an elevator together, I have to press the open button before anyone else. If I fumble, I’ll be killed. That was the level of resolve with which I checked where the button was.</p>
+      <p>Then Kondo-san got off last. The meeting hadn’t even started, and just from riding the elevator and getting off, I was already considerably worn out.</p>
+      <p>Then we arrived at the office. As far as the eye could see, it was office. I’d like to describe it more specifically, but I don’t have the vocabulary to express this kind of space. I can explain sound to some extent, but when it comes to architecture, it ends with “amazing,” so I’ll paste a link to the design firm.</p>
+      <p>If I had to put it in my own words, it’s like the Marubishi Corporation office where Nogi Yusuke works in “VIVANT.” It was just huge. I wondered where the company ended, and was told that all 360 degrees were part of it. There was no escape. Not that I needed to escape, but I was the only one being overwhelmed this whole time.</p>
+      <p>I thought, there are people who work in a place like this. If it were a different industry, I might have accepted it as just how things are. But I was told that a large number of animators work here. That didn’t connect well with the image I had of an anime company.</p>
+      <p>I had visited Madhouse and WIT STUDIO before. Of course, that was how they were when I visited, but they weren’t places like this. This place had a great location, a stylish space, was enormously spacious, and even had a good view out the window. On top of that, shoes were not allowed inside. I also think that if you’re going to sit and work for a long time, taking your shoes off helps you concentrate. It wasn’t just spacious with a good view. It was designed as a place for the people who use their hands there to do good work over long hours. Entering this building mixed in with people in suits who looked like they worked at Marubishi Corporation, and heading to the upper floors. Just thinking about commuting here every day, you could work while satisfying a bit of a sense of superiority. In my own arbitrary image, a building like this housed companies where athletic-type salespeople say “We’ll do anything! Oss!” and close one deal after another. I hadn’t imagined it as the workplace of people quietly moving their hands toward pictures and footage, so my image couldn’t keep up with the scene before my eyes.</p>
+      <p>A moment ago I had been overwhelmed by the person called Kondo-san. Now I was overwhelmed by the place that person had made.</p>
+      <p>But as I looked around, I felt I understood a little bit what kind of person Kondo-san is. I want to make anime in a place like this. I want the people who make it to work in a place like this. The reason is probably super simple: because I think this is good. He seemed like someone who would give that kind of answer.</p>
+      <p>I still didn’t know what we would talk about in the meeting. And already I had been beaten twice, by a person and by a place.</p>
+      <p>We took our seats. On our side were three people from Sony, my agency’s manager and president, and me, six in total. On their side were two people who seemed to be production coordinators, and Kondo-san, three in total. Quite a large meeting.</p>
+      <p>However, only Kondo-san sat in the seat opposite us. The other two sat on round stools behind him.</p>
+      <p>We outnumbered them two to one, and yet I felt no advantage at all. It was a formation like General Ou Ki in Kingdom, with his subordinates standing by behind him. The two in back also had a calm about them, the sense that since their general was speaking, they could leave it to him. At least, that’s how it looked to us.</p>
+      <p>By the time we were seated, we had been worn down considerably. In Nobunaga’s Ambition terms, we had been shot by muskets on the way to the castle, and by the time we finally saw the general’s face, our troops were halved.</p>
+      <p>Finally seated, the first words came from Kondo-san. Something like, “So, getting right to it, this is what I called you here for,” and he handed me a single sheet of paper. Then he showed me recommended places in the main feature, updated to the latest version. During that time, I felt he was watching my reactions closely. Does this guy find it interesting, or boring? There was a piercing gaze. I wondered why he was so wary, and at the same time, something about this felt familiar. He was delicate, yet his way of speaking was straight as split bamboo. He had the power to pull in many people and move forward. But maybe the conviction had no basis, because now and then an uneasy expression crossed his face. Ah, this is me, I thought.</p>
+      <p>Once I thought that, whatever Kondo-san’s tone was, what lay beneath it felt 100% pure and without lies. In that case, I decided I would stop thinking about how I wanted to be seen and just act naturally. Trying to look good would only make the conversation take a detour. The meeting had started less than five minutes earlier.</p>
+      <p>In the meeting, apart from Kondo-san, no one on either side spoke. All the creative talk was done by Kondo-san. And he was completely frank and unpretentious. Although we were on the floor of such a high-rise building, the atmosphere of the conversation was as if we were holding a meeting at a family restaurant.</p>
+      <p>Kondo-san also answered many of my questions. The ideal role of music in anime, the music he often listens to at home, how he makes his works, how he approaches them, even his motivation. He talked freely to me, someone he was meeting for the first time.</p>
+      <p>Back at my workspace, I wondered whether what I’d be making was the aquarium or the fish.</p>
+      <p>If it’s the aquarium, I match the water with the main feature. I bring the temperature and water quality close to it and make a song with a worldview that lets the story continue as it is. If it’s the fish, I let myself, a foreign body, swim in that water. Do I create a world that matches the main feature, or do I enter the world of the main feature myself? I thought there were these two ways.</p>
+      <p>I decided to make the aquarium. I spent about two months making one song. At that point, I hadn’t yet decided who would sing it.</p>
+      <p class="note">From here on is the paid section.</p>
+      <p>I submitted it, but there was no response. They were thinking it over. From experience, I know that when this happens, it means it’s no good.</p>
+      <p>A few days later, I was called to ufotable again, so I went right away. Kondo-san said, “I’ll wait. Even if it’s right up to the release.”</p>
+      <p>He didn’t say it was rejected. But it was conveyed well enough that it wasn’t the right song. Moreover, it wasn’t that I myself had been rejected. It was also made clear, in few words, that the person who would make the next song was me. I thought this was an instructive way of putting it.</p>
+      <p>In that case, it’s the fish. The words casually written on the first request sheet: “supercell’s music plays, and the viewers feel their frustration melt away.” I thought, well, it’s written right here. So I switched to the premise that Nagi-san would sing, and started making the song.</p>
+      <p>I had once asked Kondo-san how the company makes its works. The answer was extremely simple. Just spend time. Watch the anime as it takes shape over and over, from beginning to end, day after day. And he said he does that himself rather than leaving it to others.</p>
+      <p>My way is the same. I listen over and over from the intro. Even if the middle sounds good on its own, when I listen from the start it can feel different. So I go back to the beginning again. I repeat that and stamp out the discomforts one by one. Only, mine is four minutes at most. Theirs is two hours. And he does it every day.</p>
+      <p>I have the strength of being alone, which lets me pour all my time into it. I can work, by my own judgment, through hours that a company would stop. If I go all out, I feel I can still draw magic power from somewhere. Like Aoko.</p>
+      <p>But even the president of such a big company was pouring his own time into it. I had thought there must be a smarter way. That there must be some amazing system I didn’t know about. When I asked, it was guts, grit, and endurance.</p>
+      <p>It felt like having my answers checked, and I was happy. It seemed I wasn’t the only one doing things the inefficient way.</p>
+      <p>If a person like Kondo-san says it’s not right, then I could accept that it’s not right. “I’ll wait” also means he can still wait. In that case, there was nothing to do but make it again.</p>
+      <p>Of course, there was fear. The fact is that I was rejected. I swung with everything I had and didn’t even graze it. There’s no way I was fine with that. I was down for a full day.</p>
+      <p>But after sleeping and waking up, strangely, no bad feelings remained. I had been told “I’ll wait.” Then since they’re letting me try again, I’ll just try again. That was the feeling.</p>
+      <p>While making the song, I thought. As supercell, releasing a new song now. I understand that there are people who would say “why now?” Even among anime fans, it might only be recognized as “there was a song that was popular back then.” Our time is already over, and maybe I’m the only one who hasn’t noticed. I even thought that far.</p>
+      <p>But Nagi-san is going to sing.</p>
+      <p>That alone made me still want to make something. Even if I couldn’t believe in myself, there was still a song inside me that I wanted to hear in that voice. If Nagi-san is there, I can absolutely make the best music. Not to be nostalgic for the past, but for the people who will encounter this voice now.</p>
+      <p>On my own, I might not have been able to look forward again. But if I was writing a song to hand to Nagi-san, I couldn’t keep looking down.</p>
+      <p>And what came out was “Yoru to Ao.”</p>
+      <p>The second half of this song wasn’t built like this at first. Once, I had Nagi-san come to the studio for a guide vocal, and when she sang it, I thought of something. It was about thirty minutes, I think, and Nagi-san didn’t sit but stood and waited until I came up with it. During that time, I was imagining Nagi-san singing this song at the National Stadium.</p>
+      <p>When I told my Sony contact about this, he laughed.</p>
+      <p>Then you’d need to gather 70,000 people, he said. I don’t know what he meant by laughing. No, it goes without saying. It means it’s impossible.</p>
+      <p>Back at my workspace, I looked at X and came across this kind of tweet.</p>
+      <p>To do big tie-ups and commercial music, you have to be liked by the adults. I came across that kind of talk. Since it’s people working with people, I agree that trust and compatibility matter. I too have a position where I get called on because of my past songs and the people around me. That’s not something I gained by my own strength alone.</p>
+      <p>But being called on and having the song I submit be adopted were separate things. This time too, the song I made with everything I had was rejected. No matter what I had made in the past, if I can’t deliver the song the work in front of me needs, I stop right there.</p>
+      <p>Even so, I was given a chance to make it again. And I know there are people who want even that chance and can’t reach it. So I can’t bring myself to say “I’m struggling too” and leave it at that. Having been given the chance, what I put out beyond that is my responsibility.</p>
+      <p>Every time, I swing with everything I have. While making it, I don’t think that it will be wasted if it’s rejected. But I will never say “please adopt it” on the grounds that I gave it my all. I have my own pride. And the other side has the responsibility of releasing a work into the world using that song.</p>
+      <p>Back when I stood at the printer sales floor as a temp worker, the sense of having worked hard and the sales numbers were separate things. That’s exactly why I understand the feelings of the makers’ side, which numbers alone can’t convey. The people placing orders with me now are probably also searching for answers somewhere in between.</p>
+      <p>Frustration is frustration. But rather than explaining that frustration, I’d like people to think “this is what I wanted” when they hear the next song. The reason I’m here can only be shown, again and again, through the songs I make from now on.</p>
+      <p>Nagi-san’s singing voice is truly amazing. Listening to it, even though it’s a song I made, I’m the one who gets fired up. No matter how many times I listen, I love it. I think she’s one of a kind.</p>
+      <p>The song was completed. This time, I received words of praise from Kondo-san.</p>
+      <p>I was happy. The person who had said “I’ll wait” was now praising me.</p>
+      <p>Around the time the OK came and I began recording again, Kondo-san asked me to do a live at Machi Asobi in Tokushima. Right now it’s difficult. But I want to build up experience next year and the year after and become able to do it. Someone who talks about the National Stadium can’t give an immediate answer about a live right in front of him. That’s about where I am now.</p>
+      <p>I felt completely back to my beginnings. In my second year of high school, I played my first live at a live house called Seventh in Gotanda. The people around me were all adults. When the vocalist said “I can’t hear the monitor,” the PA person replied, “That’s because your voice is too quiet.” Now I can think that was just mean, but back then I couldn’t say anything. Even so, the older guys and girls from the other bands said “that was good.” I still remember words like that.</p>
+      <p>From then until around age 21, I played drums and did lives all over the place. What I need now is the me of those days. Someone who was still nobody, yet kept practicing because the next live was coming.</p>
+      <p>I can’t do a live right away, but just talking would be fine. From that kind of conversation, I ended up going to Machi Asobi. Walking down the street, I was astonished. Live music was blasting at full volume throughout the town. Is this even allowed in the middle of a city? When I asked the taxi driver, he said Machi Asobi has become thoroughly established in Tokushima. Here too, I learned how amazing Kondo-san is.</p>
+      <p>I arrived at the hotel but had nothing to do, so I went to a nearby sauna. It was spacious and really good. I spent a leisurely time for the first time in a while. At the reception, an old man cut in front of me, who had gotten there first, and started paying. Even the men’s society in Tokushima doesn’t miss a trick, I thought.</p>
+      <p>When I got into the bath, several elementary school kids were messing around in the cold plunge. They would splash each other, arch their backs, and make a big fuss about how the cold had shrunk their privates. While I was trying to get into my zone, they were discovering the mysteries of the human body.</p>
+      <p>In Tokyo, that kind of thing would just be plain annoying, but in Tokushima it somehow felt normal. This was that kind of world.</p>
+      <p>And so, the day of the stage appearance. Stage appearance is a big word for it, it was really just talking a little. While I was on stage, I couldn’t stop thinking about the platform in front of me, like a pedestal, where about six people, like chosen ones, were. It was probably a special seating area. Still, why did they make it look like a throne?</p>
+      <p>After the appearance, there was an after-party. At the venue were sudachi that Kondo-san said he had harvested, and wine. When I asked what was going on, he said, “Yeah, I bought a mountain. I make wine and sudachi there.” He said it with the casualness of Doraemon explaining a gadget to Nobita.</p>
+      <p>A mountain. It wasn’t on the scale of a house or a garden. When I heard he rewatches his works from the beginning every day, I thought we were on the same side, but the things he owns have quite an elevation difference from mine.</p>
+      <p>When I mentioned I had gone to a sauna, Kondo-san asked, “Oh, you went?” Is that super public bath really that famous? And I wondered if Kondo-san goes to places like that too, but the conversation wasn’t quite matching up.</p>
+      <p>Listening more carefully, it turned out Machi Asobi had also been running a sauna. There was a tent sauna on top of a mountain, and you could get nicely settled in it. I hadn’t gone to that one. I had been at a town bath, learning the mysteries of the human body together with elementary school kids.</p>
+      <p>That’s exactly the kind of information I wish had been shared beforehand.</p>
+      <p>Around Kondo-san there were many people who wanted to greet him. Seeing him talk properly with each and every one of them, I thought he really is a president after all. But what drew me in, talking with him, was Kondo-san as a creator. He likes UK music from the 70s and 80s and collects records too. He has the atmosphere of someone you’d imagine being at a coffee shop in Shinjuku where you can overhear unusually deep music talk from the next table.</p>
+      <p>When I handed him a song I’d made with everything I had, Kondo-san said “I’ll wait.” That person himself rewatches a two-hour work from the beginning every day. He spends time again and again, stamps out discomforts, and keeps facing it, believing it can get better. A person like that was waiting for my next song.</p>
+      <p>Once the song was done, he said let’s do a live next. He spoke about what comes after, which I can’t answer for right now. I was glad that someone like Kondo-san exists. There’s someone looking forward even to what lies beyond what I can do now. I’m glad I came to this event. That’s how I felt.</p>
+      <p>On the flight home, my agency’s president swapped the first-class seat he had booked for mine. Even on a short flight, there was a meal, I could order alcohol, and the flight attendant came to my seat to greet me. I felt, just a little, like Kondo-san, who had been surrounded by so many people the day before.</p>
+      <p>Of course, when I got back to my workspace, I was my usual self. I went to the gym, then sat at the computer again. I wonder if Kondo-san is also, today again, facing a new work and rewatching it from the beginning.</p>
+      <p>It’s presumptuous, but I want to become like that too. Someone who can wait until something good is made, and when it’s made, can look forward to that person’s next work.</p>
+      <p>Someday, at the National Stadium, Nagi-san will sing. That scene still exists only in my head. But even the me in my second year of high school, who played his first live, couldn’t have imagined the place I’m standing in now.</p>
+      <p>So, I think I’ll start again from the intro.</p>
+      </div>
+
+      <div id="ja" lang="ja" hidden>
+      <p>１１月も忙しくなってしまい、余力がなくnoteが全然書けなかった。</p>
+      <p>supercellの新曲「夜と青」が出たというのに、肝心のこの曲の話ができていなかったので、改めて書いておこうと思います。</p>
+      <p>話は今年の3月にさかのぼる。劇場アニメーション「魔法使いの夜」の主題歌を作ってほしい、という依頼が来た。打ち合わせをするので、曲はまだ作らないでくれとのことで、4月1日、制作途中の本編映像が届いた。</p>
+      <p>まだBGMも入っておらず、大半は線画のままの、いわゆる線撮の映像だった。ただ、冒頭はすでに仕上がっていた。流麗で美しい映像だった。アンニュイな冒頭から、次第に物語が動き出し、最後まで駆け抜けていく。</p>
+      <p>見終わって思い浮かんだのは、どこまでも続いていきそうな長いイントロと、後半に向かって盛り上がっていく感じだった。まだBGMもない映像を見ていたのに、一本の長い曲を聴き終えたような気分だった。</p>
+      <p>その後、話が来て打ち合わせしたのが、２０２６年４月９日だった。</p>
+      <p>ufotableという会社に初めて入った。昔、中野坂上に１０年くらい住んでいたことがあったので、ここら辺はよく知っている場所だった。でも、外から見るだけで中に入ったことはなかった。</p>
+      <p>待ち合わせ場所は、ビルのエントランスに指定された。到着すると、皆、高そうなスーツやオシャレなカーディガンを身にまとった、ドラマとかで想像する社会人全員集合！みたいな雰囲気の人たちが忙しそうに出たり入ったりしていた。自分的親和性は０の場所。外国に来た時みたいな、言葉が通じるか、コミュニケーションがちゃんと取れるか不安になる、そんな感覚になる。まあ外国もあんまり行ったことないから、想像でしかないが、大概のことは想像でしかないので問題ない。</p>
+      <p>しばらく待っていた。どういった話の打ち合わせなのか、まだ誰からも聞かされていなかった。待っている間も、説明はない。こちらから聞こうかとも思ったが、聞いたところで、こういう時は全く意味がないことを知ってるから聞かなかった。むしろ聞くことで、聞いたことと違うとなってしまうリスクの方が大きかったりまである。</p>
+      <p>そもそもこうやってタイアップ楽曲を長く作ってきている人生だと、まあまあこういうことがある。「制作サイドのトップが直接話したい」みたいな。上からそういう話が降りてきて、内容を知らされないまま席につく。大概、誰かが代わりに伝えるには、言いにくい話だ。</p>
+      <p>今日は何を言われるんだろう。というか、どんな人がボスなんだろうか。特に自分が気になっていたのは、何を気にして作品を制作しているのか、ということだった。</p>
+      <p>すると、このビルに生息する人たちとは違うオーラをまとった人が、足早にこちらへ駆け寄ってきた。周りの人たちの空気が、ピリッと変わった。紹介される前にわかった。この人が、この会社のボス、近藤さんだ。</p>
+      <p>その姿を見て、以前見た動画を思い出した。GMOの社長の熊谷さんが、自分でヘリコプターを操縦して、お客さんを乗せていた動画だ。最後に、そのお客さんたちへ挨拶するためだけに、わざわざ駆け寄ってくる。挨拶を済ませると、またダッシュで自分の車へ戻っていった。</p>
+      <p>乗せてもらった方ではない。乗せた方が、挨拶するために走ってくる。しかも、立場ある人が。その時に感じた違和感と、目の前の光景が、脳内で完全に一致した。</p>
+      <p>偉い人が待っていて、こちらが駆け寄るならわかる。逆をやられると、こちらはもう、その場で待っていたことすら申し訳なくなってくる。まだ挨拶もしていないのに、先手を取られていた。</p>
+      <p>挨拶もそこそこに、エレベーター乗り場へ向かう。</p>
+      <p>高層階へ向かうエレベーターに乗った。エントランスの階に着くと、近藤さんはわざわざ開ボタンを押して、皆が降りるのを待っていた。</p>
+      <p>やられた、と思った。</p>
+      <p>皆、近藤さんに頭を下げて、恐縮しながら降りていく。実際に働く人間、手を動かす人間へのリスペクトを、こういうところで伝えるのか。仕事で厳しいことを言われて、日々何か溜まっている人がいたとしても、社長に開ボタンを押して待たれたら、それは「ありがとうございます」となる。</p>
+      <p>単に親切で押しているだけなのかもしれない。だが、こちらにはもう、そうは見えなかった。この人は、こういう場面で良い人を演じることまでできる。手ごわい。</p>
+      <p>そして、礼儀正しい人は、礼儀にうるさい。少なくとも、自分はそういう前提で動く。次に一緒にエレベーターに乗る時は、誰よりも先に開ボタンを押さなくてはいけない。もたついたら殺される。そのくらいのつもりで、ボタンの位置を確認した。</p>
+      <p>そして、近藤さんが最後に降りてきた。まだ打ち合わせは始まってもいないのに、エレベーターに乗って降りただけで、だいぶ疲労した。</p>
+      <p>そして、オフィスに着いた。見渡す限り、オフィスだった。もう少し具体的に説明したいのだが、こういう空間を表現する語彙が自分にはない。音なら多少は説明できるのに、建築になると「すごい」で終わってしまうので、設計事務所のリンクを貼っておく。</p>
+      <p>自分の言葉で強いて表現するなら、「VIVANT」の乃木憂助が働いている、丸菱商事みたいなオフィスだ。とにかく広い。どこまでがこの会社なのかと思っていたら、360度、全部そうだと言われた。逃げ場がない。別に逃げる必要はないのだが、さっきからこちらばかりが圧倒されている。</p>
+      <p>こんなところで働いている人たちがいるのか、と思った。他業種なら、そういうものかと納得できたかもしれない。でも、ここで大勢のアニメーターが働いているという。そのことが、自分の知っているアニメ会社の風景と、うまく結びつかなかった。</p>
+      <p>これまで、マッドハウスやWIT STUDIOに行ったことはあった。もちろん、自分が訪ねた当時の話だが、こういう場所ではなかった。ここは立地がよくて、オシャレな空間で、とにかく広くて、窓の外の景色までいい。しかも、土足禁止だった。自分も、長時間座って作業するなら、靴は脱いだほうが集中できると思っている。広くて景色がいいだけでなく、そこで手を動かす人間が、長い時間いい仕事をするための場所として設計されていた。丸菱商事に勤めていそうなスーツ姿の人たちに交じって、このビルに入り、高層階へ向かう。毎日ここへ出勤すると思うだけで、ちょっとした優越感みたいなものも満たせて働ける。自分の勝手なイメージでは、こういうビルには、体育会系の営業職の人たちが「なんでもやります！　ゾス！」と言いながら、次々に商談を決めていく会社が入っているものだと思っていた。絵や映像に向かって、黙々と手を動かす人たちの仕事場としては想像していなかったので、目の前の光景に、自分の中のイメージが追いつかなかった。</p>
+      <p>さっきまでは、近藤さんという人に気圧されていた。今度は、その人が作った場所に気圧されていた。</p>
+      <p>でも、見渡しているうちに、少しだけ近藤さんがどういう人なのかわかった気がした。こういうところでアニメを作りたい。作る人たちに、こういう場所で働いてほしい。なんでかって理由はたぶん超絶シンプルで、こういうのがいいと思うから。そんな答えをしそうな人だなと思った。</p>
+      <p>こちらはまだ、打ち合わせで何を話すのかも知らない。なのに、すでに人と場所で二回もやられていた。</p>
+      <p>席についた。こちらはソニーが3人、事務所のマネージャーと社長、それに自分の計6人。向こうは、制作進行らしき人が2人と、近藤さんの計3人。ずいぶん大人数の打ち合わせだ。</p>
+      <p>ところが、向かいの席に座ったのは近藤さんだけだった。あとの2人は、その後ろに置かれた丸椅子に座った。</p>
+      <p>人数ではこちらが倍なのに、まったく有利な気がしない。キングダムの王騎将軍が、後ろに配下を控えさせているような布陣だった。後ろの2人にも、自分たちの大将が話すのだから任せておけばいい、という落ち着きがある。少なくとも、こちらにはそう見えた。</p>
+      <p>席につくまでに、こちらはだいぶ削られている。信長の野望なら、城に着くまでに鉄砲で撃たれ、ようやく大将の顔が見えた頃には、こっちの兵が半分になっている感じだ。</p>
+      <p>やっと席について、最初の言葉は近藤さんからだった。「それで早速なんだけど、今日来てもらったのは、こういうこと」みたいな感じでペライチの紙を渡された。そして、最新版に更新された本編のオススメの場所を見せてくれた。その間、こちらの反応をしっかり見られているような感じがあった。コイツは面白いとおもってるのか、つまらないと思ってるのか。射貫くような眼差しがあった。なんでこんな用心深いんだろう、と思ったと同時に何かこの感じに見覚えがあった。繊細なのに、言葉遣いは竹を割ったようにまっすぐだった。たくさんの人を巻き込んで、前へ進んでいくパワーがある。でも、その確信に根拠があるわけではないのか、ふと不安そうな表情を見せる時があった。ああ、これは自分だ、と思った。</p>
+      <p>そう思うと、近藤さんの口調がどうであれ、その奥にあるものは100％純粋で、嘘がないように感じた。だったら、こちらも、どう思われたいかを考えて振る舞うのはやめようと思った。よく見せようとしても、話が遠回りになるだけだ。打ち合わせが始まって、まだ5分も経っていなかった。</p>
+      <p>打ち合わせでは、向こうもこちら側も近藤さん以外、誰も発言しない。クリエイティブの話は、全て近藤さんがする。しかも、完全にフランクで、気負いがない。場所はこんな高層ビルのフロアなのに、話している雰囲気は、まるでファミレスで打ち合わせするかのような雰囲気だった。</p>
+      <p>近藤さんは、色んな質問にも答えてくれた。アニメにおいての好きな音楽の在り方、家でよく聴く音楽、作品の作り方、向き合い方、モチベーションまで、初対面の自分に惜しみなく自分に色々話してくれた。</p>
+      <p>作業場に戻って、自分が作るのは、水槽なのか、魚なのかと考えた。</p>
+      <p>水槽なら、本編と水合わせをする。温度や水質を近づけて、物語がそのまま続いていけるような世界観の曲を作る。魚なら、その水の中に、自分という異物を泳がせる。本編に合わせた世界を作るのか、本編の世界に自分が入っていくのか。その二つのやり方があると思った。</p>
+      <p>自分は、水槽を作ろうと思った。2か月ほどかけて1曲作った。その時にはまだ誰が歌うかは決めていなかった。</p>
+      <p class="note">ここから先は有料部分です</p>
+      <p>提出したが、反応がなかった。考えられてしまっている。経験上、こういう時は、つまりダメなのだとわかる。</p>
+      <p>数日後、改めてufotableに呼ばれたので、すぐに向かった。近藤さんは言った。「待ってる。公開ギリギリになってもいい」</p>
+      <p>ボツとは言わない。でも、今の曲ではないことは、十分に伝わった。しかも、それでも自分がボツになったわけではない。次の曲を作るのは自分なのだということも、少ない言葉で、そこまで理解させられた。これは勉強になる言い方だと思った。</p>
+      <p>ならば、魚だ。最初のリクエストシートに何気なく書かれていた言葉「supercellの音楽がかかり、視聴者が溜飲をさげる」。</p>
+      <p>なんだ、ここに書いてあるじゃないかと思った。そこで歌はなぎさんにやってもらう前提に切り替えて楽曲を作り始めた。</p>
+      <p>近藤さんに、会社の作品をどう作っているのか聞いたことがあった。答えはめちゃくちゃシンプルだった。とにかく時間をかける。出来上がりつつあるアニメを、何度も何度も、来る日も来る日も、最初から最後まで見返す。それを他人任せにせず、自分でやると言っていた。</p>
+      <p>自分も同じやり方だ。イントロからひたすら繰り返して聴く。途中だけならよく聴こえても、最初から聴くと違うことがある。だから、また最初に戻る。それを繰り返して、違和感をつぶしていく。ただ、こっちは長くても4分くらいだ。あっちは2時間。それを毎日やる。</p>
+      <p>こちらには、一人だからこそ、時間を全部突っ込めるという強みがある。会社なら止められるような時間まで、自分の判断で作業できる。本気を出せば、まだどこかから魔力を引き出せる気がする。like a 青子だ。</p>
+      <p>でも、あんな大きな会社の社長まで、自ら時間を突っ込んでいた。もっとスマートなやり方があると思っていた。自分が知らない、何かすごい仕組みがあるんだろうと。聞いてみたら、気合と根性と忍耐だった。</p>
+      <p>なんだか答え合わせができたみたいで、嬉しかった。自分だけが、要領の悪いやり方をしているわけではなかったらしい。</p>
+      <p>そんな近藤さんが違うと言うのなら、それは違うんだと受け入れられた。「待ってる」は、まだ待てるということでもある。だったら、もう一度作るしかない。</p>
+      <p>もちろん、怖さはある。ボツにされたのは事実だ。全力でフルスイングして、かすりもしなかった。それで平気なわけがない。しっかり一日は凹んだ。</p>
+      <p>だけど、寝て起きたら、不思議と嫌な気持ちは残っていなかった。「待ってる」と言われている。だったら、もっかいやらせてくれるんだし、もっかいやっとこう。そんな感じだった。</p>
+      <p>楽曲を作りながら思った。supercellとして、今、新曲を出す。「何を今さら」と思う人がいるのもわかる。アニメが好きな人にも、「昔、流行った曲があったよね」くらいの認知かもしれない。もう自分たちの出番は終わっていて、それに気づいていないのは、自分だけなんじゃないか。そんなことまで考えた。</p>
+      <p>だけど、なぎさんが歌ってくれる。</p>
+      <p>それだけで、まだ作りたいと思えた。自分のことは信じられなくても、あの声で聴きたい歌が、まだ自分の中にあった。なぎさんがいてくれるなら、絶対に最高の音楽が作れる。昔を懐かしむためじゃなく、今、この声に出会う人のために。</p>
+      <p>自分一人では、もう一度前を向けなかったかもしれない。でも、なぎさんに渡す曲を書くのなら、下を向いたままではいられなかった。</p>
+      <p>そしてできたのが、「夜と青」だった。</p>
+      <p>この曲の後半は、最初はこういう作りじゃなかった。一旦、仮歌でなぎさんとスタジオに入ってもらって、歌ってもらってみたら、なんだか思いつくものがあった。３０分くらいだったか、なぎさんは座らず、自分が思いつくまで立って待ってくれていた。その間、自分は国立競技場で、この曲をなぎさんが歌っている姿をイメージしていた。</p>
+      <p>この話をソニーの担当に話したら、笑われた。</p>
+      <p>なら7万人集めないとね、と。どういう意味で笑ったのかは知らない。いや、言わずもがなだ。無理だ、ということだ。</p>
+      <p>作業場に戻ってXを見たら、こんなツイートを見かけた。</p>
+      <p>大きなタイアップや商業音楽をやるには、大人に気に入られないといけない。そういう話を見かけた。人と人が仕事をする以上、信用や相性が関係するのは、その通りだと思う。自分にも、これまでの曲や、周りの人たちのおかげで声をかけてもらえる立場がある。それは、自分一人の力で得たものではない。</p>
+      <p>でも、声をかけてもらえることと、出した曲が採用されることは別だった。今回も、全力で作った曲はボツになった。過去に何を作っていても、目の前の作品に必要な曲を出せなければ、そこで止まる。</p>
+      <p>それでも、もう一度作る機会をもらえた。その機会すら欲しくて、届かない人がいることもわかっている。だから、「自分だって苦労している」と言って、それで済ませる気にはなれない。機会をもらった以上、その先で何を出すかは自分の責任だ。</p>
+      <p>毎回、全力でフルスイングする。作っている最中に、ボツになったら無駄になる、とは考えない。ただ、全力だったことを理由に、採用してくれとは絶対に言わない。自分には自分のプライドがある。相手には、その曲を使って作品を世に出す責任がある。</p>
+      <p>派遣でプリンター売り場に立っていた頃も、頑張った実感と、売れた数字は別だった。だからこそ、数字だけでは伝わらない、作り手の側の気持ちもわかる。今、自分に注文を出している人たちも、その間で答えを探しているのだと思う。</p>
+      <p>悔しいものは悔しい。だけど、その悔しさを説明するより、次の曲を聴いた時に「これが欲しかった」と思ってもらいたい。自分がここにいる理由は、何度でも、これから作る曲で示していくしかない。</p>
+      <p>なぎさんの歌声は、本当にすごい。聴いていると、自分が作った曲なのに、自分が奮い立たされる。何度聞いても好きだ。唯一無二の存在なんだと思う。</p>
+      <p>曲が完成した。今度は、近藤さんからお褒めの言葉をもらった。</p>
+      <p>嬉しかった。「待ってる」と言っていた人が、今度は褒めてくれた。</p>
+      <p>OKが出たので、改めてレコーディングを始めた頃、近藤さんから、徳島のマチ★アソビでライブをやってほしいと言われた。今すぐは難しい。でも、来年、再来年と場数を踏んで、やれるようになりたいと思った。国立競技場の話をしている人間が、目の前のライブには即答できない。今の自分は、その辺りにいる。</p>
+      <p>完全に初心に戻った気持ちだった。高校2年生の時、五反田のセブンスというライブハウスで初めてライブをした。周りは大人ばかりだった。ボーカルが「声の返しが聴こえない」と言うと、PAさんに「歌ってる声が小さいからだよ」と返された。今なら、それは意地悪だろうと思えるけれど、当時は何も言えなかった。それでも、対バンのお兄さんやお姉さんが「よかったよ」と声をかけてくれた。そういう言葉は、今でも覚えている。</p>
+      <p>そこから21歳くらいまで、ドラムを叩いて、あちこちでライブをした。今の自分に必要なのは、あの頃の自分なのだと思った。まだ何者でもなくて、それでも次のライブがあるから、また練習していた自分だ。</p>
+      <p>ライブはすぐにはできないけれど、喋るくらいならいいですよ。そんな話から、マチ★アソビに行くことになった。通りを歩いて驚いた。街中に爆音でライブの音楽が響いていた。都心部でこんなことが許されるのか、と。タクシーの人に聞いてみたら、徳島ではもうすっかりマチ★アソビは定着しているとのことだった。ここでも近藤さんの凄さを知ることになった。</p>
+      <p>ホテルに着いたが、やることがなかったので、近くのサウナへ行った。広くて、すごくよかった。久しぶりにゆっくりとした時間を過ごせた。受付では先に入っていた自分を無視して横入りしてきたお爺さんが会計をしだした。徳島の男社会も抜け目ねえな、と思った。</p>
+      <p>風呂に入ると、小学生が数人、水風呂ではしゃいでいた。水をかけ合っては背中を反らし、冷たさでチンチンが縮んだと大騒ぎしている。自分が整おうとしている間、彼らは人体の不思議を発見していた。</p>
+      <p>そういうのって、東京ならただただウザいと思うだけだけど、徳島にいたらなんか普通に感じられた。ここはそういう世界だった。</p>
+      <p>そんなこんなで、登壇の日。登壇と言ってもホントにちょっと喋る程度。自分は、ステージにいる間、正面にお立ち台みたいなのがあって、そこに６人くらいの選ばれし民みたいな人たちがいることが、気になって気になってしょうがなかった。あれは多分スペシャル席だったんだろうと思う。にしても、なんであんな玉座みたいな仕様にしたんだろうか。</p>
+      <p>登壇が終わると、打ち上げがあった。会場には近藤さんが収穫したというすだちと、ワインが置いてあった。どういうことなのか聞くと、「うん、山買ったんだよね。そこでワインとすだち作ってるんだ」と言う。ドラえもんがのび太に道具を説明するくらいの調子だった。</p>
+      <p>山。家とか庭とか、その単位ではなかった。作品を毎日最初から見返していると聞いて、同じ側の人間だと思ったのに、持っているものにはだいぶ高低差があった。</p>
+      <p>サウナに行った話をすると、近藤さんに「あ、行った？」と聞かれた。あのスーパー銭湯、そんなに有名なのか。というか、近藤さんもああいうところに行くんだなと思って話していたら、どうも噛み合わない。</p>
+      <p>話をよくよく聞くと、マチ★アソビでもサウナをやっていたらしい。山の上にテントサウナがあって、いい感じに整えるという。そっちは行っていない。自分は街の風呂で、小学生と一緒に人体の不思議を学んでいた。</p>
+      <p>そういう情報こそ、事前に共有してほしかった。</p>
+      <p>そんな近藤さんの周りには、挨拶をしたい人たちがたくさんいた。その一人ひとりとちゃんと話している姿を見ると、やっぱりしっかり社長なのだと思った。でも、話していて自分が惹かれたのは、作り手としての近藤さんだった。70〜80年代のUKの音楽が好きで、レコードも集めているという。新宿の喫茶店で、隣から妙に濃い音楽の話が聞こえてきたら、この人がいそうだなと思うような、そういう雰囲気がある。</p>
+      <p>全力で作った曲を渡した時、近藤さんは「待ってる」と言ってくれた。その人自身が、毎日2時間の作品を最初から見返している。何度でも時間をかけ、違和感をつぶし、もっとよくなるはずだと向き合い続けている。そういう人が、自分の次の曲を待ってくれていた。</p>
+      <p>曲ができたら、今度はライブをやろうと言ってくれた。こちらがまだ即答できない、その先の話をしてくれた。近藤さんみたいな人がいてくれることが、嬉しかった。自分が今できることの、その先まで楽しみにしてくれる人がいる。このイベントに来てよかった。そう思えた。</p>
+      <p>帰りの飛行機では、事務所の社長が予約してたファーストクラスを、自分のものと交換してくれた。短いフライトなのに食事が出て、お酒も頼めて、CAさんが席まで挨拶に来てくれた。昨日、たくさんの人に囲まれていた近藤さんに、少しだけなった気がした。</p>
+      <p>もちろん、帰って作業場に戻れば、いつもの自分だった。ジムに行って、またパソコンの前に座る。近藤さんも、今日もまた、新しい作品に向き合って、最初から見返したりしているのだろうか。</p>
+      <p>烏滸がましい話だけど、自分もああなりたいと思った。いいものができるまで待てて、できたら、その人の次を楽しみにできる人に。</p>
+      <p>いつか国立競技場で、なぎさんが歌う。その景色は、まだ頭の中にしかない。でも、初めてライブをした高校2年生の自分には、今いるこの場所だって、想像できなかった。</p>
+      <p>だから、またイントロから始めようと思う。</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: { title: "Meeting ufotable, and the making of \u201cYoru to Ao\u201d",
+              meta: "Ryo (supercell) \u00b7 December 2026",
+              doc: "Meeting ufotable, and the making of \u201cYoru to Ao\u201d",
+              btn: "\u65e5\u672c\u8a9e", label: "Switch to Japanese" },
+        ja: { title: "ufotable\u3068\u306e\u6253\u3061\u5408\u308f\u305b\u3068\u3001\u300c\u591c\u3068\u9752\u300d\u304c\u3067\u304d\u308b\u307e\u3067",
+              meta: "Ryo\uff08supercell\uff09\u30fb2026\u5e7412\u6708",
+              doc: "ufotable\u3068\u306e\u6253\u3061\u5408\u308f\u305b\u3068\u3001\u300c\u591c\u3068\u9752\u300d\u304c\u3067\u304d\u308b\u307e\u3067",
+              btn: "English", label: "Switch to English" }
+      };
+      var body = document.body;
+      var btn = document.getElementById("toggle");
+
+      function setLang(lang, save) {
+        var c = COPY[lang];
+        body.setAttribute("data-lang", lang);
+        document.documentElement.lang = lang;
+        document.getElementById("en").hidden = lang !== "en";
+        document.getElementById("ja").hidden = lang !== "ja";
+        document.getElementById("title").textContent = c.title;
+        document.getElementById("meta").textContent = c.meta;
+        document.title = c.doc;
+        btn.textContent = c.btn;
+        btn.setAttribute("aria-label", c.label);
+        if (save) {
+          try { localStorage.setItem("lang", lang); } catch (e) {}
+        }
+      }
+
+      var initial = "en";
+      if (location.hash === "#ja") initial = "ja";
+      else if (location.hash === "#en") initial = "en";
+      else {
+        try {
+          var saved = localStorage.getItem("lang");
+          if (saved === "ja" || saved === "en") initial = saved;
+        } catch (e) {}
+      }
+      setLang(initial, false);
+
+      btn.addEventListener("click", function () {
+        var next = body.getAttribute("data-lang") === "en" ? "ja" : "en";
+        setLang(next, true);
+        window.scrollTo({ top: 0 });
+      });
+
+      var bar = document.getElementById("progress");
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
